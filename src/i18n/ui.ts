@@ -17,8 +17,6 @@ const fr = {
   'contact.cv': 'CV en ligne',
   'contact.title': 'Contact',
 
-  'journey.now': 'En cours',
-
   'skills.legend': 'Légende',
   'skills.level.solid': 'Pratiqué',
   'skills.level.learning': 'En apprentissage',
@@ -30,10 +28,6 @@ const fr = {
   'group.iot': 'IoT & embarqué',
   'group.communication': 'Communication',
 
-  'handball.club': 'Club',
-  'handball.level': 'Niveau',
-  'handball.position': 'Poste',
-  'handball.background': 'Parcours',
   'handball.press': 'Dans la presse',
 
   'footer.updated': 'Mis à jour en',
@@ -60,8 +54,6 @@ const en: Record<Key, string> = {
   'contact.cv': 'Online CV',
   'contact.title': 'Contact',
 
-  'journey.now': 'Current',
-
   'skills.legend': 'Key',
   'skills.level.solid': 'Practised',
   'skills.level.learning': 'Learning',
@@ -73,10 +65,6 @@ const en: Record<Key, string> = {
   'group.iot': 'IoT & embedded',
   'group.communication': 'Communication',
 
-  'handball.club': 'Club',
-  'handball.level': 'Level',
-  'handball.position': 'Position',
-  'handball.background': 'Background',
   'handball.press': 'In the press',
 
   'footer.updated': 'Updated',

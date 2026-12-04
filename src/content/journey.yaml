@@ -17,11 +17,6 @@
     - { fr: "Serveurs MCP", en: "MCP servers" }
     - { fr: "Visualisation de données", en: "Data visualisation" }
     - { fr: "Outils destinés aux collectivités", en: "Tools for local authorities" }
-  tags:
-    - { fr: "Python", en: "Python" }
-    - { fr: "Docker", en: "Docker" }
-    - { fr: "IA", en: "AI" }
-    - { fr: "Secteur public", en: "Public sector" }
 
 - id: utbm-fisa
   type: education
@@ -57,11 +52,6 @@
   description:
     fr: Animation des réseaux sociaux, création de visuels et rédaction de contenus pour le club et ses partenaires.
     en: Social media management, visual design and content writing for the club and its partners.
-  tags:
-    - { fr: "Réseaux sociaux", en: "Social media" }
-    - { fr: "Canva", en: "Canva" }
-    - { fr: "Photo & vidéo", en: "Photo & video" }
-    - { fr: "Rédaction", en: "Copywriting" }
   links:
     - label: { fr: "Lire le rapport", en: "Read the report (FR)" }
       href: https://1drv.ms/b/c/e15c7d58f51b139c/IQDAdHpUl7maQZ_LaY847Zb0AT9RkhmTxhUMGO1v3kE_Kqk?e=NtcVm1
@@ -77,10 +67,6 @@
   description:
     fr: Contrôle qualité, gestion de données techniques, étiquetage et emballage sur un site de production.
     en: Quality control, technical data handling, labelling and packaging at a production site.
-  tags:
-    - { fr: "Qualité", en: "Quality" }
-    - { fr: "Production", en: "Production" }
-    - { fr: "Données techniques", en: "Technical data" }
   links:
     - label: { fr: "Lire le rapport", en: "Read the report (FR)" }
       href: https://1drv.ms/b/c/e15c7d58f51b139c/EboHtLwsldFFlU6AZXj18bQB7lwSC62ScPIaaX9yN-5qdw?e=iY6x8T
@@ -119,8 +105,6 @@
   description:
     fr: Picking, emballage et préparation des colis à l'expédition.
     en: Picking, packing and preparing parcels for shipping.
-  tags:
-    - { fr: "Logistique", en: "Logistics" }
 
 - id: bac
   type: education

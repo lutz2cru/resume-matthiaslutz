@@ -50,34 +50,19 @@ const timeline: { section: Section; entries: JourneyEntry[] }[] = [
       <li><ExternalLink lang={lang} href={profile.links.github}>GitHub</ExternalLink></li>
       <li><ExternalLink lang={lang} href={profile.links.cv[lang]}>{t(lang, 'contact.cv')}</ExternalLink></li>
     </ul>
-    <dl class="facts">
-      {
-        profile.facts.map((fact) => (
-          <div class="fact">
-            <dt class="label">{pick(lang, fact.label)}</dt>
-            <dd class="fact-value">{pick(lang, fact.value)}</dd>
-            {fact.detail && <dd class="fact-detail">{pick(lang, fact.detail)}</dd>}
-          </div>
-        ))
-      }
-    </dl>
   </header>
 
   <!-- Expériences, puis Formations -->
   {
-    timeline.map(({ section, entries }, i) => (
+    timeline.map(({ section, entries }) => (
       <section class="wrap section" id={id(section)} aria-labelledby={heading(section)}>
         <div class="section-head">
-          <span class="section-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h2 id={heading(section)}>{t(lang, `section.${section}` as const)}</h2>
         </div>
         <ol class="entries">
           {entries.map((entry) => (
             <li class="entry">
-              <p class="entry-when">
-                {formatPeriod(lang, entry.data)}
-                {entry.data.current && <span class="now">{t(lang, 'journey.now')}</span>}
-              </p>
+              <p class="entry-when">{formatPeriod(lang, entry.data)}</p>
               <div class="entry-body">
                 <h3 class="entry-title">{pick(lang, entry.data.title)}</h3>
                 <p class="entry-where">{where(entry)}</p>
@@ -89,7 +74,6 @@ const timeline: { section: Section; entries: JourneyEntry[] }[] = [
                     ))}
                   </ul>
                 )}
-                {entry.data.tags.length > 0 && <p class="entry-tags">{entry.data.tags.map((tag) => pick(lang, tag)).join(' · ')}</p>}
                 {entry.data.links.length > 0 && (
                   <ul class="entry-links">
                     {entry.data.links.map((l) => (
@@ -113,7 +97,6 @@ const timeline: { section: Section; entries: JourneyEntry[] }[] = [
   <!-- Compétences -->
   <section class="wrap section" id={id('skills')} aria-labelledby={heading('skills')}>
     <div class="section-head">
-      <span class="section-no" aria-hidden="true">03</span>
       <h2 id={heading('skills')}>{t(lang, 'section.skills')}</h2>
     </div>
     <div class="skills">
@@ -157,29 +140,9 @@ const timeline: { section: Section; entries: JourneyEntry[] }[] = [
   <!-- Handball -->
   <section class="wrap section" id={id('handball')} aria-labelledby={heading('handball')}>
     <div class="section-head">
-      <span class="section-no" aria-hidden="true">04</span>
       <h2 id={heading('handball')}>{t(lang, 'section.handball')}</h2>
     </div>
     <div class="handball">
-      <p class="quote">{pick(lang, hb.quote)}</p>
-      <dl class="hb-facts">
-        <div>
-          <dt class="label">{t(lang, 'handball.position')}</dt>
-          <dd>{pick(lang, hb.position)}</dd>
-        </div>
-        <div>
-          <dt class="label">{t(lang, 'handball.club')}</dt>
-          <dd>{hb.club}</dd>
-        </div>
-        <div>
-          <dt class="label">{t(lang, 'handball.level')}</dt>
-          <dd>{hb.level}<span class="hb-note">{pick(lang, hb.division)}</span></dd>
-        </div>
-        <div>
-          <dt class="label">{t(lang, 'handball.background')}</dt>
-          <dd>{pick(lang, hb.background)}</dd>
-        </div>
-      </dl>
       <div class="hb-text">
         {hb.text.map((paragraph) => <p>{pick(lang, paragraph)}</p>)}
       </div>
@@ -198,7 +161,7 @@ const timeline: { section: Section; entries: JourneyEntry[] }[] = [
   .intro {
     display: grid;
     gap: var(--s-5);
-    padding-block: var(--s-9) var(--s-8);
+    padding-block: var(--s-9) 0;
   }
 
   .name {
@@ -228,38 +191,6 @@ const timeline: { section: Section; entries: JourneyEntry[] }[] = [
     min-height: 44px;
   }
 
-  .facts {
-    display: grid;
-    gap: var(--s-5);
-    margin-top: var(--s-6);
-    padding-top: var(--s-5);
-    border-top: 1px solid var(--c-text);
-  }
-
-  .fact {
-    display: grid;
-    gap: var(--s-1);
-    align-content: start;
-  }
-
-  .fact-value {
-    font-size: var(--fs-h3);
-    font-weight: 600;
-    line-height: 1.3;
-  }
-
-  .fact-detail {
-    font-size: var(--fs-meta);
-    color: var(--c-text-2);
-  }
-
-  @media (min-width: 720px) {
-    .facts {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--s-6);
-    }
-  }
-
   /* ---------- rubriques */
   .section {
     display: grid;
@@ -268,9 +199,6 @@ const timeline: { section: Section; entries: JourneyEntry[] }[] = [
   }
 
   .section-head {
-    display: flex;
-    align-items: baseline;
-    gap: var(--s-3);
     padding-top: var(--s-4);
     border-top: 1px solid var(--c-text);
   }
@@ -278,12 +206,6 @@ const timeline: { section: Section; entries: JourneyEntry[] }[] = [
   .section-head h2 {
     font-size: var(--fs-h2);
     letter-spacing: -0.025em;
-  }
-
-  .section-no {
-    font-size: var(--fs-meta);
-    font-weight: 600;
-    color: var(--c-accent);
   }
 
   @media (min-width: 960px) {
@@ -294,8 +216,6 @@ const timeline: { section: Section; entries: JourneyEntry[] }[] = [
     }
 
     .section-head {
-      flex-direction: column;
-      gap: var(--s-2);
       align-self: start;
       position: sticky;
       top: calc(var(--header-h) + var(--s-5));
@@ -323,23 +243,8 @@ const timeline: { section: Section; entries: JourneyEntry[] }[] = [
   }
 
   .entry-when {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-2);
     font-size: var(--fs-meta);
     color: var(--c-text-3);
-  }
-
-  .now {
-    padding: 2px var(--s-2);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--c-accent);
-    background: var(--c-accent-soft);
-    border-radius: 2px;
   }
 
   .entry-body {
@@ -385,11 +290,6 @@ const timeline: { section: Section; entries: JourneyEntry[] }[] = [
     background: var(--c-text-3);
   }
 
-  .entry-tags {
-    font-size: var(--fs-meta);
-    color: var(--c-text-3);
-  }
-
   .entry-links {
     display: flex;
     flex-wrap: wrap;
@@ -409,9 +309,6 @@ const timeline: { section: Section; entries: JourneyEntry[] }[] = [
     }
 
     .entry-when {
-      align-self: start;
-      flex-direction: column;
-      align-items: flex-start;
       padding-top: 3px;
     }
   }
@@ -490,39 +387,6 @@ const timeline: { section: Section; entries: JourneyEntry[] }[] = [
     padding-top: var(--s-5);
   }
 
-  .quote {
-    max-width: 24ch;
-    font-size: var(--fs-quote);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
-
-  .hb-facts {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-5);
-  }
-
-  .hb-facts div {
-    display: grid;
-    gap: var(--s-1);
-    align-content: start;
-  }
-
-  .hb-facts dd {
-    display: grid;
-    font-size: var(--fs-h3);
-    font-weight: 600;
-    line-height: 1.3;
-  }
-
-  .hb-note {
-    font-size: var(--fs-meta);
-    font-weight: 400;
-    color: var(--c-text-2);
-  }
-
   .hb-text {
     display: grid;
     gap: var(--s-4);
@@ -548,11 +412,5 @@ const timeline: { section: Section; entries: JourneyEntry[] }[] = [
   .hb-press time {
     font-size: var(--fs-meta);
     color: var(--c-text-3);
-  }
-
-  @media (min-width: 720px) {
-    .hb-facts {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
   }
 </style>

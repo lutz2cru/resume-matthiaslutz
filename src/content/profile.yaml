@@ -16,17 +16,6 @@ main:
     cv:
       fr: https://cvdesignr.com/p/6900b1618eb03?hl=fr_FR
       en: https://cvdesignr.com/p/6900b1618eb03?hl=en_US
-  # Repères sous le nom : l'essentiel en quelques secondes. Uniquement des faits déjà publiés.
-  facts:
-    - label: { fr: "En alternance", en: "Work-study" }
-      value: { fr: "ARNia BFC, Dijon", en: "ARNia BFC, Dijon" }
-      detail: { fr: "Data & IA pour les collectivités de Bourgogne-Franche-Comté", en: "Data & AI for local authorities in Bourgogne-Franche-Comté" }
-    - label: { fr: "Formation", en: "Studies" }
-      value: { fr: "UTBM, cycle ingénieur en informatique", en: "UTBM, computer science engineering" }
-      detail: { fr: "Par apprentissage (FISA), 2026 → 2029", en: "Work-study programme (FISA), 2026 → 2029" }
-    - label: { fr: "Handball", en: "Handball" }
-      value: { fr: "Gardien de but, CS Vesoul", en: "Goalkeeper, CS Vesoul" }
-      detail: { fr: "Nationale 3", en: "Nationale 3" }
   languages:
     - label: { fr: "Français", en: "French" }
       level: { fr: "langue maternelle", en: "native" }
@@ -38,14 +27,6 @@ main:
       level: { fr: "avancé", en: "advanced" }
       code: de
   handball:
-    club: CS Vesoul
-    level: Nationale 3
-    position: { fr: "Gardien de but", en: "Goalkeeper" }
-    background: { fr: "Formé au club", en: "Trained at the club" }
-    division: { fr: "5e division française", en: "5th tier in France" }
-    quote:
-      fr: Gardien de but en Nationale 3, au club qui m'a formé.
-      en: Goalkeeper in Nationale 3, at the club that trained me.
     text:
       - fr: Je joue au CS Vesoul, en Nationale 3, la cinquième division du handball français. Au poste de gardien, on apprend à rester lucide sous pression, à lire le jeu et à rebondir vite après une erreur — des réflexes qui me servent aussi en projet.
         en: I play for CS Vesoul in Nationale 3, the fifth tier of French handball. As a goalkeeper you learn to stay clear-headed under pressure, read the game and bounce back quickly after a mistake — reflexes that serve me in projects too.

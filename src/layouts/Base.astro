@@ -83,7 +83,7 @@ const home = HOME[lang];
             {
               SECTIONS.map((section) => (
                 <li>
-                  <a href={`${home}#${ANCHORS[section][lang]}`} data-nav={ANCHORS[section][lang]}>
+                  <a href={`${home}#${ANCHORS[section][lang]}`}>
                     {t(lang, `section.${section}` as const)}
                   </a>
                 </li>
@@ -114,25 +114,6 @@ const home = HOME[lang];
         </p>
       </div>
     </footer>
-
-    <script>
-      // Rubrique en cours de lecture : aria-current sur le lien de navigation (amélioration progressive).
-      const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')].map((a) => [a.dataset.nav, a]));
-      const sections = [...document.querySelectorAll<HTMLElement>('main section[id]')].filter((s) => links.has(s.id));
-      if (sections.length && 'IntersectionObserver' in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-              links.forEach((a) => a.removeAttribute('aria-current'));
-              links.get(entry.target.id)?.setAttribute('aria-current', 'true');
-            }
-          },
-          { rootMargin: '-35% 0px -60% 0px' },
-        );
-        sections.forEach((s) => io.observe(s));
-      }
-    </script>
   </body>
 </html>
 
@@ -226,7 +207,6 @@ const home = HOME[lang];
   }
 
   .nav a {
-    position: relative;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -237,19 +217,8 @@ const home = HOME[lang];
     transition: color var(--dur-1) var(--ease-out);
   }
 
-  .nav a:hover,
-  .nav a[aria-current] {
+  .nav a:hover {
     color: var(--c-text);
-  }
-
-  .nav a[aria-current]::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 2px;
-    background: var(--c-accent);
   }
 
   @media (min-width: 768px) {

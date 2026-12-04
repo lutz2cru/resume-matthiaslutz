@@ -41,7 +41,6 @@ const journey = defineCollection({
     place: z.string().optional(),
     description: l10n,
     points: z.array(l10n).optional(),
-    tags: z.array(l10n).default([]),
     links: z.array(link).default([]),
     todo,
   }),
@@ -77,17 +76,9 @@ const profile = defineCollection({
       github: z.url(),
       cv: l10n,
     }),
-    /** Repères affichés sous le nom : l'essentiel en quelques secondes. */
-    facts: z.array(z.object({ label: l10n, value: l10n, detail: l10n.optional() })),
     /** code : langue ISO 639-1 (fr, en, de…), reprise dans les données structurées. */
     languages: z.array(z.object({ label: l10n, level: l10n, code: z.string().regex(/^[a-z]{2}$/) })),
     handball: z.object({
-      club: z.string(),
-      level: z.string(),
-      position: l10n,
-      background: l10n,
-      division: l10n,
-      quote: l10n,
       text: z.array(l10n),
       press: link,
       pressDate: day,

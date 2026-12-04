@@ -37,7 +37,7 @@ title: { fr: "Préparateur de commandes", en: "Order picker" }
 
 | Je veux… | Fichier |
 |---|---|
-| Changer mon accroche, mes repères, mes liens, mes langues | `src/content/profile.yaml` |
+| Changer mon accroche, mes liens, mes langues | `src/content/profile.yaml` |
 | Modifier la rubrique Handball | `src/content/profile.yaml`, bloc `handball` |
 | Ajouter une expérience ou une formation | `src/content/journey.yaml` (`type: work` ou `engagement` → Expériences ; `education` ou `international` → Formations) |
 | Ajouter une compétence | `src/content/skills.yaml` (`level: solid` = pratiqué, `learning` = en apprentissage) |

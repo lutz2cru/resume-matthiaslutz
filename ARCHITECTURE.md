@@ -8,7 +8,7 @@
 | Contenu modifiable sans toucher au code | **Collections YAML** validées par **Zod** (`src/content.config.ts`) | Chaque texte porte ses deux langues côte à côte (`fr` / `en`) ; une faute de structure casse le build au lieu de casser la page. |
 | Typage | **TypeScript** strict | `astro check` en contrôle. |
 | Styles | **CSS natif** : jetons (`src/styles/tokens.css`), base (`global.css`), styles scopés de la page | Une page, une poignée de jetons : pas besoin de framework CSS. |
-| JavaScript | Un seul script de quelques lignes (rubrique active dans la navigation) | Tout fonctionne sans JavaScript. |
+| JavaScript | Aucun | La navigation se fait par ancres ; rien à charger ni à maintenir. |
 | Police | `@fontsource-variable/archivo` (axes largeur + graisse) | Auto-hébergée, alphabet latin préchargé. |
 | SEO | `@astrojs/sitemap`, `hreflang`, Open Graph, JSON-LD `Person`, `robots.txt` | |
 
@@ -18,7 +18,7 @@
 public/                  fichiers servis tels quels (CNAME, favicon, og.png, robots.txt)
 src/
   content/               ← LE CONTENU (à modifier ici)
-    profile.yaml         identité, accroche, repères, liens, langues, handball
+    profile.yaml         identité, accroche, liens, langues, handball
     journey.yaml         expériences et formations
     skills.yaml          compétences groupées, avec leur niveau
     places.yaml          noms des villes

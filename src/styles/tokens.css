@@ -12,7 +12,6 @@
   --c-line: #e2e4e9; /* filets */
   --c-line-strong: #c3c7cf; /* filets appuyés, contours */
   --c-accent: #1f45d6; /* 7,3:1 — liens, rubrique active, repères */
-  --c-accent-soft: #eef1fd;
   --c-on-accent: #ffffff;
   --c-focus: #1f45d6;
 
@@ -24,7 +23,6 @@
   --fs-h3: 1.1875rem; /* 19 px : titres d'entrée */
   --fs-lede: clamp(1.125rem, 1rem + 0.55vw, 1.4375rem);
   --fs-h2: clamp(1.75rem, 1.2rem + 1.9vw, 2.625rem);
-  --fs-quote: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem);
   --fs-display: clamp(3rem, 1.4rem + 6.4vw, 7rem);
   --lh-body: 1.6;
   --lh-tight: 1.15;
@@ -61,7 +59,6 @@
     --c-line: #252932;
     --c-line-strong: #3a3f4b;
     --c-accent: #94abff; /* 8,7:1 */
-    --c-accent-soft: #171d36;
     --c-on-accent: #0e1014;
     --c-focus: #94abff;
   }
