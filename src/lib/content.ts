@@ -2,12 +2,14 @@
  * Accès typé au contenu. Les vues n'appellent jamais getCollection directement.
  */
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { SKILL_GROUPS } from '~/content.config';
 import type { Lang } from '~/i18n/routes';
 
 export type L10n = { fr: string; en: string };
 export type JourneyEntry = CollectionEntry<'journey'>;
 export type Skill = CollectionEntry<'skills'>;
 export type SkillGroup = Skill['data']['group'];
+export type Journey = Awaited<ReturnType<typeof getJourney>>;
 
 export function pick(lang: Lang, value: L10n): string;
 export function pick(lang: Lang, value: L10n | undefined): string | undefined;
@@ -20,9 +22,6 @@ export async function getProfile() {
   if (!entry) throw new Error('src/content/profile.yaml : entrée « main » introuvable.');
   return entry.data;
 }
-
-/** Ordre d'affichage des groupes de compétences. */
-export const SKILL_GROUPS = ['data', 'languages', 'web', 'systems', 'iot', 'communication'] as const satisfies readonly SkillGroup[];
 
 const LEVEL_RANK = { solid: 0, learning: 1 } as const;
 
@@ -38,15 +37,26 @@ export async function getSkillGroups(lang: Lang): Promise<{ group: SkillGroup; s
   return SKILL_GROUPS.map((group) => ({ group, skills: skills.filter((s) => s.data.group === group) })).filter((g) => g.skills.length);
 }
 
+/** Rubrique de chaque type du parcours : TypeScript signale un type du schéma oublié ici. */
+const SECTION_OF = {
+  work: 'experience',
+  engagement: 'experience',
+  education: 'education',
+  international: 'education',
+} as const satisfies Record<JourneyEntry['data']['type'], 'experience' | 'education'>;
+
 /** Le parcours en deux listes, chacune du plus récent au plus ancien (l'entrée en cours d'abord). */
 export async function getJourney(): Promise<{ experience: JourneyEntry[]; education: JourneyEntry[] }> {
   const entries = (await getCollection('journey')).sort((a, b) => {
     if (a.data.current !== b.data.current) return a.data.current ? -1 : 1;
     return b.data.start.localeCompare(a.data.start);
   });
+  const places = await getPlaceNames();
+  const lost = entries.find((e) => e.data.place && !places.has(e.data.place));
+  if (lost) throw new Error(`journey.yaml : lieu « ${lost.data.place} » (entrée « ${lost.id} ») absent de places.yaml.`);
   return {
-    experience: entries.filter((e) => e.data.type === 'work' || e.data.type === 'engagement'),
-    education: entries.filter((e) => e.data.type === 'education' || e.data.type === 'international'),
+    experience: entries.filter((e) => SECTION_OF[e.data.type] === 'experience'),
+    education: entries.filter((e) => SECTION_OF[e.data.type] === 'education'),
   };
 }
 

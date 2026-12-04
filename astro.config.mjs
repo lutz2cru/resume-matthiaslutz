@@ -47,4 +47,6 @@ export default defineConfig({
     }),
   ],
   devToolbar: { enabled: false },
+  // Un id en double dans src/content/*.yaml fait échouer le build (sinon une entrée disparaît sans erreur).
+  prerenderConflictBehavior: 'error',
 });

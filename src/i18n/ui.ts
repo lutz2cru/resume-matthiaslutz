@@ -9,8 +9,6 @@ const fr = {
   'lang.switch': 'English',
   'external': '(nouvel onglet)',
 
-  'desc.home': 'Matthias Lutz, apprenti ingénieur Data & IA à l\'ARNia BFC et élève ingénieur à l\'UTBM : expériences, formations, compétences et handball.',
-
   'section.experience': 'Expériences',
   'section.education': 'Formations',
   'section.skills': 'Compétences',
@@ -53,8 +51,6 @@ const en: Record<Key, string> = {
   'nav.label': 'Sections',
   'lang.switch': 'Français',
   'external': '(opens in a new tab)',
-
-  'desc.home': 'Matthias Lutz, Data & AI engineering apprentice at ARNia BFC and engineering student at UTBM: experience, education, skills and handball.',
 
   'section.experience': 'Experience',
   'section.education': 'Education',

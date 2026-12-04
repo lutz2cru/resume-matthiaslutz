@@ -36,9 +36,9 @@ const timeline: { section: Section; entries: JourneyEntry[] }[] = [
 <Base
   lang={lang}
   title={`${profile.name} — ${pick(lang, profile.role)}`}
-  description={t(lang, 'desc.home')}
+  description={pick(lang, profile.tagline)}
   alternate={HOME[otherLang(lang)]}
-  jsonLd={personJsonLd(lang, profile)}
+  jsonLd={personJsonLd(lang, profile, journey)}
 >
   <!-- Profil -->
   <header class="wrap intro">

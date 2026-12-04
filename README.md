@@ -45,7 +45,8 @@ title: { fr: "Préparateur de commandes", en: "Order picker" }
 
 - Les entrées sont triées automatiquement : celle en cours d'abord, puis de la plus récente à la plus ancienne.
 - Un champ `todo:` s'affiche en jaune en mode développement, jamais en production.
-- Le build échoue si un champ manque : c'est voulu.
+- Le build échoue si un champ manque, si une date est mal écrite (`AAAA` ou `AAAA-MM`), si un `place` n'existe pas dans `places.yaml` ou si deux entrées ont le même `id` : c'est voulu.
+- L'accroche (`tagline`) sert aussi de description pour les moteurs de recherche ; l'employeur et l'école des données structurées viennent des entrées `current: true` de `journey.yaml`.
 - Une valeur YAML qui contient « : » doit être entre guillemets.
 
 ## Déployer

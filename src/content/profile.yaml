@@ -30,10 +30,13 @@ main:
   languages:
     - label: { fr: "Français", en: "French" }
       level: { fr: "langue maternelle", en: "native" }
+      code: fr
     - label: { fr: "Anglais", en: "English" }
       level: { fr: "professionnel", en: "professional" }
+      code: en
     - label: { fr: "Allemand", en: "German" }
       level: { fr: "avancé", en: "advanced" }
+      code: de
   handball:
     club: CS Vesoul
     level: Nationale 3
